@@ -160,4 +160,17 @@ describe('Announcement workflow', () => {
       expect.objectContaining({ userId: 'staff-1', announcementId: 'announcement-1' }),
     ]);
   });
+
+  it('returns 404 and does not mark read when announcement is missing or out of audience', async () => {
+    Announcement.findOne.mockReturnValue({
+      select: jest.fn().mockResolvedValue(null),
+    });
+
+    const response = await request(app)
+      .patch('/api/announcements/222222222222222222222222/read')
+      .set('Authorization', 'Bearer student-token');
+
+    expect(response.statusCode).toBe(404);
+    expect(Announcement.updateOne).not.toHaveBeenCalled();
+  });
 });
