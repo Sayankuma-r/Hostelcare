@@ -205,4 +205,16 @@ describe('Administrator dashboard and assignment workflows', () => {
     expect(response.statusCode).toBe(401);
     expect(response.body.success).toBe(false);
   });
+  
+  it('returns 404 when assigning a non-existent complaint', async () => {
+    Complaint.findById.mockResolvedValue(null);
+
+    const response = await request(app)
+      .patch('/api/complaints/missing-id/assign')
+      .set('Authorization', 'Bearer admin-token')
+      .send({ staffId: 'staff-1' });
+
+    expect(response.statusCode).toBe(404);
+    expect(response.body.success).toBe(false);
+  });
 });
