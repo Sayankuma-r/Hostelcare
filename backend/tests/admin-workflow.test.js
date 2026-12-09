@@ -217,4 +217,17 @@ describe('Administrator dashboard and assignment workflows', () => {
     expect(response.statusCode).toBe(404);
     expect(response.body.success).toBe(false);
   });
+
+  it('rejects creating a staff account when the email already exists', async () => {
+    User.findOne.mockResolvedValue({ _id: 'existing-1', email: 'staff@example.com' });
+
+    const response = await request(app)
+      .post('/api/admin/staff')
+      .set('Authorization', 'Bearer admin-token')
+      .send({ name: 'Staff One', email: 'staff@example.com', password: 'StrongPass123', phone: '5550100' });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.body.success).toBe(false);
+    expect(User.create).not.toHaveBeenCalled();
+  });
 });
