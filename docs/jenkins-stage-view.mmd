@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph Build["HostelCare Jenkins Pipeline"]
+        Checkout["1. Checkout<br/>checkout scm"]
+        Env["2. Environment Check<br/>Node, npm, Git"]
+        Mongo["3. MongoDB Connection Check<br/>TCP port 27017"]
+        BackendDeps["4. Install Backend<br/>npm ci"]
+        FrontendDeps["5. Install Frontend<br/>npm ci"]
+        BackendTests["6. Backend Tests<br/>JWT + MongoDB credentials"]
+        FrontendTests["7. Frontend Tests<br/>Vitest"]
+        FrontendBuild["8. Frontend Production Build<br/>Vite build"]
+    end
+
+    subgraph Result["Pipeline Result"]
+        Success["SUCCESS<br/>CI pipeline completed"]
+        Failure["FAILURE<br/>Check Jenkins console"]
+        Always["ALWAYS<br/>Execution finished"]
+    end
+
+    Checkout --> Env
+    Env --> Mongo
+    Mongo --> BackendDeps
+    BackendDeps --> FrontendDeps
+    FrontendDeps --> BackendTests
+    BackendTests --> FrontendTests
+    FrontendTests --> FrontendBuild
+    FrontendBuild --> Success
+    FrontendBuild -.->|On failure| Failure
+    Success --> Always
+    Failure --> Always
+
+    classDef stage fill:#0ea5a8,stroke:#134e4a,stroke-width:2px,color:#ffffff
+    classDef success fill:#16a34a,stroke:#14532d,stroke-width:3px,color:#ffffff
+    classDef failure fill:#dc2626,stroke:#7f1d1d,stroke-width:3px,color:#ffffff
+    classDef always fill:#64748b,stroke:#334155,stroke-width:2px,color:#ffffff
+
+    class Checkout,Env,Mongo,BackendDeps,FrontendDeps,BackendTests,FrontendTests,FrontendBuild stage
+    class Success success
+    class Failure failure
+    class Always always

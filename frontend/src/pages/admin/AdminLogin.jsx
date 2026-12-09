@@ -16,10 +16,14 @@ export default function AdminLogin() {
     setLoading(true)
 
     try {
-      const response = await login(form)
+      const normalizedForm = {
+        email: form.email.toLowerCase().trim(),
+        password: form.password,
+      }
+      const response = await login(normalizedForm)
       if (response.user.role !== 'admin') {
         logout()
-        setError('This account does not have administrator access.')
+        setError('Sign-in succeeded, but this account does not have administrator access.')
         return
       }
       navigate('/admin', { replace: true })

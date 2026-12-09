@@ -1,0 +1,85 @@
+flowchart LR
+    subgraph Source["Source Control"]
+        Developer["Developer"]
+        Commit["Git Commit / Push"]
+        Repo["HostelCare Repository"]
+    end
+
+    subgraph CI["Jenkins CI - Existing Pipeline"]
+        Trigger["Poll SCM<br/>Every 5 minutes"]
+        Checkout["Checkout"]
+        Env["Environment Check"]
+        MongoCheck["MongoDB Port Check"]
+        BackendDeps["Install Backend<br/>npm ci"]
+        FrontendDeps["Install Frontend<br/>npm ci"]
+        BackendTests["Backend Tests"]
+        FrontendTests["Frontend Tests"]
+        FrontendBuild["Frontend Production Build"]
+        TestEnv["Jenkins Credentials<br/>JWT Secret + Mongo URI"]
+    end
+
+    subgraph CD["Container & Deployment Pipeline - Proposed"]
+        BackendImage["Build Backend<br/>Docker Image"]
+        FrontendImage["Build Frontend<br/>Docker Image"]
+        Scan["Optional: Image Scan"]
+        Push["Push Versioned Images<br/>to Container Registry"]
+        Deploy["kubectl apply<br/>Kubernetes Manifests"]
+        Verify["Rollout Status & Smoke Test"]
+    end
+
+    subgraph Cluster["Kubernetes Cluster"]
+        K8sAPI["Kubernetes API"]
+        BackendDeploy["Backend Deployment"]
+        FrontendDeploy["Frontend Deployment"]
+        MongoDeploy["MongoDB Stateful/Service"]
+        BackendService["Backend Service"]
+        FrontendService["Frontend Service"]
+        MongoService["MongoDB Service"]
+        Ingress["Ingress / Load Balancer"]
+        User["Browser / Client"]
+    end
+
+    Developer -->|"Commit source"| Commit
+    Commit --> Repo
+    Repo -->|"SCM trigger"| Trigger
+    Trigger --> Checkout
+    Checkout --> Env
+    Env --> MongoCheck
+    MongoCheck --> BackendDeps
+    BackendDeps --> FrontendDeps
+    FrontendDeps --> TestEnv
+    TestEnv --> BackendTests
+    TestEnv --> FrontendTests
+    BackendTests --> FrontendBuild
+    FrontendTests --> FrontendBuild
+
+    FrontendBuild -->|"Pass"| BackendImage
+    FrontendBuild -->|"Pass"| FrontendImage
+    BackendImage --> Scan
+    FrontendImage --> Scan
+    Scan --> Push
+    Push --> Deploy
+    Deploy -->|"Authenticate"| K8sAPI
+    K8sAPI --> BackendDeploy
+    K8sAPI --> FrontendDeploy
+    K8sAPI --> MongoDeploy
+    BackendDeploy --> BackendService
+    FrontendDeploy --> FrontendService
+    MongoDeploy --> MongoService
+    BackendService -->|"Persistence connection"| MongoService
+    Ingress --> FrontendService
+    Ingress --> BackendService
+    User -->|"HTTP / HTTPS"| Ingress
+
+    Deploy --> Verify
+    Verify -->|"Deployment successful"| K8sAPI
+
+    classDef source fill:#2563eb,stroke:#60a5fa,stroke-width:2px,color:#ffffff
+    classDef ci fill:#7c3aed,stroke:#a78bfa,stroke-width:2px,color:#ffffff
+    classDef cd fill:#ea580c,stroke:#fb923c,stroke-width:2px,color:#ffffff
+    classDef cluster fill:#059669,stroke:#34d399,stroke-width:2px,color:#ffffff
+
+    class Developer,Commit,Repo source
+    class Trigger,Checkout,Env,MongoCheck,BackendDeps,FrontendDeps,BackendTests,FrontendTests,FrontendBuild,TestEnv ci
+    class BackendImage,FrontendImage,Scan,Push,Deploy,Verify cd
+    class K8sAPI,BackendDeploy,FrontendDeploy,MongoDeploy,BackendService,FrontendService,MongoService,Ingress,User cluster

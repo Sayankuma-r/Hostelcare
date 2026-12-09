@@ -61,4 +61,14 @@ describe('admin account seeding', () => {
     }));
     expect(mongoose.disconnect).toHaveBeenCalledTimes(1);
   });
+
+  it('synchronizes the password of an existing administrator', async () => {
+    const account = { role: 'admin', password: 'old-password', save: jest.fn().mockResolvedValue() };
+    User.findOne.mockResolvedValue(account);
+
+    await seedAdmin();
+
+    expect(account.password).toBe('a-strong-test-password');
+    expect(account.save).toHaveBeenCalledTimes(1);
+  });
 });

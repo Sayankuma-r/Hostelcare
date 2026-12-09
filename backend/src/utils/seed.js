@@ -31,7 +31,9 @@ const seedAdmin = async () => {
     await adminExists.save();
     console.log('Existing configured account promoted to administrator and password updated');
   } else {
-    console.log('Admin account already exists');
+    adminExists.password = process.env.ADMIN_PASSWORD;
+    await adminExists.save();
+    console.log('Existing administrator password synchronized');
   }
 
   await mongoose.disconnect();

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0f172a" flood-opacity=".10"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#f6f8fa"/>
+
+  <rect width="1600" height="64" fill="#24292f"/>
+  <text x="36" y="42" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700">GitHub</text>
+  <rect x="146" y="16" width="420" height="34" rx="6" fill="#24292f" stroke="#57606a"/>
+  <text x="164" y="39" fill="#aeb7c2" font-family="Segoe UI,Arial,sans-serif" font-size="16">Type / to search</text>
+  <circle cx="1518" cy="32" r="16" fill="#57606a"/>
+  <text x="1518" y="38" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="17">S</text>
+
+  <rect y="64" width="1600" height="116" fill="#ffffff"/>
+  <circle cx="76" cy="116" r="24" fill="#57606a"/>
+  <path d="M76 106c-10 0-15 8-15 18v5h30v-5c0-10-5-18-15-18zm-1-2c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9z" fill="#ffffff"/>
+  <text x="112" y="112" fill="#0969da" font-family="Segoe UI,Arial,sans-serif" font-size="24">Sayankuma-r</text>
+  <text x="238" y="112" fill="#57606a" font-family="Segoe UI,Arial,sans-serif" font-size="24">/</text>
+  <text x="258" y="112" fill="#0969da" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">Hostelcare</text>
+  <rect x="432" y="90" width="74" height="30" rx="15" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="469" y="111" text-anchor="middle" fill="#57606a" font-family="Segoe UI,Arial,sans-serif" font-size="15">Public</text>
+
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#24292f">
+    <text x="48" y="158">&lt;&gt; Code</text>
+    <text x="156" y="158">Issues</text>
+    <text x="232" y="158">Pull requests</text>
+    <text x="372" y="158">Actions</text>
+    <text x="462" y="158">Projects</text>
+    <text x="554" y="158">Wiki</text>
+    <text x="626" y="158">Security</text>
+    <text x="712" y="158">Insights</text>
+  </g>
+  <line x1="38" y1="170" x2="146" y2="170" stroke="#fd8c73" stroke-width="3"/>
+
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="48" y="215" fill="#0969da" font-size="20" font-weight="700">README.md</text>
+    <rect x="48" y="238" width="1120" height="524" rx="8" fill="#ffffff" stroke="#d0d7de" filter="url(#shadow)"/>
+
+    <text x="78" y="282" fill="#24292f" font-size="30" font-weight="700">HostelCare – Hostel Complaint Management System</text>
+    <line x1="78" y1="300" x2="1138" y2="300" stroke="#d8dee4"/>
+    <text x="78" y="338" fill="#0969da" font-size="19" font-weight="700">Report. Track. Resolve.</text>
+    <text x="78" y="378" fill="#24292f" font-size="17">HostelCare is a full-stack web application for reporting, assigning, tracking,</text>
+    <text x="78" y="404" fill="#24292f" font-size="17">and resolving hostel complaints.</text>
+
+    <text x="78" y="448" fill="#24292f" font-size="22" font-weight="700">Technology Stack</text>
+    <g font-size="16">
+      <rect x="78" y="468" width="150" height="38" rx="19" fill="#ddf4ff" stroke="#54aeff"/>
+      <text x="153" y="493" text-anchor="middle" fill="#0969da">React + Vite</text>
+      <rect x="238" y="468" width="174" height="38" rx="19" fill="#eaeef2" stroke="#afb8c1"/>
+      <text x="325" y="493" text-anchor="middle" fill="#24292f">Node.js + Express</text>
+      <rect x="422" y="468" width="130" height="38" rx="19" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="487" y="493" text-anchor="middle" fill="#1a7f37">MongoDB</text>
+      <rect x="562" y="468" width="110" height="38" rx="19" fill="#fff8c5" stroke="#d4a72c"/>
+      <text x="617" y="493" text-anchor="middle" fill="#9a6700">Docker</text>
+      <rect x="682" y="468" width="100" height="38" rx="19" fill="#fbefff" stroke="#c2a5d4"/>
+      <text x="732" y="493" text-anchor="middle" fill="#8250df">Jenkins</text>
+    </g>
+
+    <text x="78" y="548" fill="#24292f" font-size="22" font-weight="700">Project Structure</text>
+    <g font-family="Consolas,monospace" font-size="16" fill="#57606a">
+      <text x="78" y="580">HostelCare/</text>
+      <text x="112" y="608">├── backend/</text>
+      <text x="112" y="636">├── frontend/</text>
+      <text x="112" y="664">├── docs/</text>
+      <text x="112" y="692">├── k8s/</text>
+      <text x="112" y="720">├── postman/</text>
+      <text x="112" y="748">└── Jenkinsfile</text>
+    </g>
+
+    <rect x="1200" y="238" width="352" height="154" rx="8" fill="#ffffff" stroke="#d0d7de" filter="url(#shadow)"/>
+    <text x="1224" y="278" fill="#24292f" font-size="18" font-weight="700">About</text>
+    <text x="1224" y="316" fill="#57606a" font-size="16">Hostel complaint management</text>
+    <text x="1224" y="342" fill="#0969da" font-size="16">github.com/Sayankuma-r/Hostelcare</text>
+    <text x="1224" y="370" fill="#57606a" font-size="16">README  ·  JavaScript</text>
+
+    <rect x="1200" y="414" width="352" height="348" rx="8" fill="#ffffff" stroke="#d0d7de" filter="url(#shadow)"/>
+    <text x="1224" y="454" fill="#24292f" font-size="18" font-weight="700">Repository Files</text>
+    <g font-family="Consolas,monospace" font-size="16" fill="#57606a">
+      <text x="1224" y="492">.github/</text>
+      <text x="1224" y="526">backend/</text>
+      <text x="1224" y="560">docs/</text>
+      <text x="1224" y="594">frontend/</text>
+      <text x="1224" y="628">k8s/</text>
+      <text x="1224" y="662">postman/</text>
+      <text x="1224" y="696">Jenkinsfile</text>
+      <text x="1224" y="730">docker-compose.yml</text>
+    </g>
+  </g>
+
+  <text x="800" y="840" text-anchor="middle" fill="#24292f" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="700">Figure 3.6: GitHub Repository</text>
+</svg>

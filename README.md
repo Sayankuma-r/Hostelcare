@@ -205,7 +205,7 @@ Make sure your local MongoDB server is running, or configure your MongoDB Atlas 
 npm run seed
 ```
 
-The seed reads `backend/.env`. It creates an administrator if the configured email is new. If that email already belongs to a non-admin account, it promotes the account and sets its password to `ADMIN_PASSWORD`. Existing administrator passwords are not changed by subsequent runs.
+The seed reads `backend/.env`. It creates an administrator if the configured email is new. If that email already belongs to a non-admin account, it promotes the account and sets its password to `ADMIN_PASSWORD`. Subsequent runs synchronize the configured administrator's password.
 
 ### Step 5: Start the Backend
 

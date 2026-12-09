@@ -1,0 +1,95 @@
+erDiagram
+    USER {
+        ObjectId _id PK
+        string name
+        string email UK
+        string password
+        enum role "student | admin | staff"
+        string hostel
+        string block
+        string roomNumber
+        string phone
+        date createdAt
+        date updatedAt
+    }
+
+    COMPLAINT {
+        ObjectId _id PK
+        string complaintId UK
+        string title
+        string description
+        enum category
+        enum priority "Low | Medium | High | Urgent"
+        enum status "SUBMITTED | ASSIGNED | IN_PROGRESS | RESOLVED | CLOSED | REOPENED"
+        ObjectId studentId FK
+        ObjectId assignedTo FK
+        string hostel
+        string block
+        string roomNumber
+        string imageUrl
+        string resolutionNote
+        array statusHistory
+        date resolvedAt
+        date closedAt
+        date createdAt
+        date updatedAt
+    }
+
+    STATUS_HISTORY {
+        string from
+        string to
+        ObjectId updatedBy FK
+        date timestamp
+        string remarks
+    }
+
+    FEEDBACK {
+        ObjectId _id PK
+        ObjectId complaintId FK "unique"
+        ObjectId studentId FK
+        number rating "1 to 5"
+        string comment
+        date createdAt
+        date updatedAt
+    }
+
+    NOTIFICATION {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId complaintId FK
+        ObjectId announcementId FK
+        string message
+        boolean isRead
+        date createdAt
+        date updatedAt
+    }
+
+    ANNOUNCEMENT {
+        ObjectId _id PK
+        string title
+        string content
+        enum category "General | Water | Electricity | Maintenance | Mess | Emergency"
+        enum priority "Low | Medium | High | Urgent"
+        enum status "Draft | Published | Archived"
+        array audience "student | staff"
+        string hostel
+        string block
+        date expiresAt
+        date publishedAt
+        ObjectId createdBy FK
+        array readBy
+        date createdAt
+        date updatedAt
+    }
+
+    USER ||--o{ COMPLAINT : "submits"
+    USER o|--o{ COMPLAINT : "is assigned"
+    COMPLAINT ||--o{ STATUS_HISTORY : "contains"
+    USER ||--o{ STATUS_HISTORY : "updates"
+    USER ||--o{ FEEDBACK : "writes"
+    COMPLAINT ||--o| FEEDBACK : "receives"
+    USER ||--o{ NOTIFICATION : "receives"
+    COMPLAINT o|--o{ NOTIFICATION : "triggers"
+    ANNOUNCEMENT o|--o{ NOTIFICATION : "triggers"
+    USER ||--o{ ANNOUNCEMENT : "creates"
+    USER o{--o{ ANNOUNCEMENT : "reads"

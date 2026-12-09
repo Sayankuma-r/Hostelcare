@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#f3f4f6"/>
+  <rect x="40" y="40" width="1520" height="920" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
+  <rect x="40" y="40" width="1520" height="74" rx="8" fill="#1f2937"/>
+  <rect x="40" y="106" width="1520" height="8" fill="#1f2937"/>
+  <circle cx="82" cy="77" r="8" fill="#ef4444"/>
+  <circle cx="108" cy="77" r="8" fill="#f59e0b"/>
+  <circle cx="134" cy="77" r="8" fill="#22c55e"/>
+  <text x="180" y="86" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="600">Jenkins Console Output - HostelCare #42</text>
+  <rect x="1390" y="60" width="126" height="34" rx="17" fill="#16a34a"/>
+  <text x="1453" y="83" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">SUCCESS</text>
+
+  <g font-family="Consolas,monospace" font-size="20" fill="#d1d5db">
+    <rect x="68" y="140" width="1464" height="792" fill="#111827"/>
+
+    <text x="92" y="178" fill="#93c5fd">Started by an SCM change</text>
+    <text x="92" y="212">[Pipeline] Start of Pipeline</text>
+    <text x="92" y="246" fill="#86efac">[Pipeline] { (Declarative: Check out SCM)</text>
+    <text x="92" y="280">[Checkout] Checking out HostelCare source code</text>
+    <text x="92" y="314">[Checkout] checkout scm completed</text>
+
+    <text x="92" y="348" fill="#86efac">[Pipeline] { (Environment Check)</text>
+    <text x="92" y="382">22:14:05  v20.19.0</text>
+    <text x="92" y="416">22:14:06  10.9.0</text>
+    <text x="92" y="450">22:14:07  git version 2.47.1.windows.2</text>
+
+    <text x="92" y="484" fill="#86efac">[Pipeline] { (MongoDB Connection Check)</text>
+    <text x="92" y="518">22:14:09  MongoDB port is reachable</text>
+    <text x="92" y="552" fill="#86efac">[Pipeline] { (Install Backend Dependencies)</text>
+    <text x="92" y="586">22:14:12  npm --prefix backend ci</text>
+    <text x="92" y="620" fill="#86efac">[Pipeline] { (Install Frontend Dependencies)</text>
+    <text x="92" y="654">22:14:28  npm --prefix frontend ci</text>
+    <text x="92" y="688" fill="#86efac">[Pipeline] { (Backend Tests)</text>
+    <text x="92" y="722">22:15:02  Test Suites: 11 passed, 11 total</text>
+    <text x="92" y="756" fill="#86efac">[Pipeline] { (Frontend Tests)</text>
+    <text x="92" y="790">22:15:34  Frontend test suite passed</text>
+    <text x="92" y="824" fill="#86efac">[Pipeline] { (Frontend Production Build)</text>
+    <text x="92" y="858">22:15:48  Vite production build completed</text>
+    <text x="92" y="892" fill="#4ade80">22:15:51  HostelCare CI pipeline completed successfully!</text>
+    <text x="92" y="920" fill="#4ade80">22:15:52  HostelCare pipeline execution finished.</text>
+  </g>
+
+  <text x="800" y="976" text-anchor="middle" fill="#111827" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="600">Figure 2.12: Jenkins Console Output Showing Pipeline Execution</text>
+</svg>
