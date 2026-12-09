@@ -221,6 +221,8 @@ Health check:
 
 `http://localhost:5000/api/health`
 
+
+
 ### Step 6: Frontend Setup
 
 Open another terminal and navigate to the frontend directory:
@@ -256,6 +258,7 @@ npm run dev
 Frontend URL:
 
 `http://localhost:5173`
+VITE_API_BASE_URL=http://localhost:5000/api
 
 ### Admin panel and announcements
 
