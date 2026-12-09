@@ -226,7 +226,7 @@ describe('Administrator dashboard and assignment workflows', () => {
       .set('Authorization', 'Bearer admin-token')
       .send({ name: 'Staff One', email: 'staff@example.com', password: 'StrongPass123', phone: '5550100' });
 
-    expect(response.statusCode).toBe(400);
+    expect(response.statusCode).toBe(409);
     expect(response.body.success).toBe(false);
     expect(User.create).not.toHaveBeenCalled();
   });
