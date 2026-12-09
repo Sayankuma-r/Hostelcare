@@ -76,7 +76,7 @@ Developed as an Activity Based Learning (ABL) project for Software Engineering a
 
 ---
 
-## 3. Project Architecture
+## 3. Project Architecture Entire Explaination
 
 ```text
 HostelCare/
