@@ -198,4 +198,11 @@ describe('Administrator dashboard and assignment workflows', () => {
     expect(response.statusCode).toBe(400);
     expect(Complaint.findById).not.toHaveBeenCalled();
   });
+
+  it('rejects unauthenticated requests to admin dashboard with 401', async () => {
+    const response = await request(app).get('/api/admin/dashboard');
+
+    expect(response.statusCode).toBe(401);
+    expect(response.body.success).toBe(false);
+  });
 });
