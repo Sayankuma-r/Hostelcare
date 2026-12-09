@@ -11,7 +11,7 @@ export default function AdminFeedback() {
     let active = true
     api.get('/feedback')
       .then((response) => {
-        if (active) setFeedback(response.data.feedback)
+        if (active) setFeedback(response.data?.feedback || [])
       })
       .catch((requestError) => {
         if (active) setError(getErrorMessage(requestError))
@@ -46,7 +46,9 @@ export default function AdminFeedback() {
                     {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={16} className={star <= item.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300'} />)}
                   </div>
                 </div>
-                <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-600">{item.comment}</p>
+                <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-600">
+                  {item.comment || 'No written comment provided.'}
+                </p>
                 <p className="mt-3 text-xs text-slate-400">{new Date(item.createdAt).toLocaleDateString()}</p>
               </article>
             ))}
